@@ -82,7 +82,7 @@ for f in Chapters/ch-*.md; do
 done
 ```
 
-**Never use the Write tool** for the snapshot: the prose must stay byte-identical, and Write both risks altering it and is blocked by the em-dash guard on any chapter containing U+2014. `awk` (or `sed`) streams the bytes through untouched, so it is safe; allowlisting `Bash(awk:*)` silences its prompt. Record `draft_modified` once, from the **live source** files, not the snapshot (the strip rewrites each file, so the copies' mtimes are just the copy time): take the latest mtime across the source glob with a single `stat -c '%y %n' Chapters/ch-*.md` command. Keep this value; you will pass it to every sub-agent so none of them needs to run `stat`. Then write `round-NN/_round.md`:
+**Never use the Write tool** for the snapshot: the prose must stay byte-identical, and Write regenerates content rather than copying it, so it risks altering the text. `awk` (or `sed`) streams the bytes through untouched, so it is safe; allowlisting `Bash(awk:*)` silences its prompt. Record `draft_modified` once, from the **live source** files, not the snapshot (the strip rewrites each file, so the copies' mtimes are just the copy time): take the latest mtime across the source glob with a single `stat -c '%y %n' Chapters/ch-*.md` command. Keep this value; you will pass it to every sub-agent so none of them needs to run `stat`. Then write `round-NN/_round.md`:
 
 ```
 ---
@@ -114,17 +114,17 @@ Read first: every persona reaction in the completed rounds, each round's `_decis
 
 This scratch dir is **secondary** defense (it stops a sub-agent from *reading* spoiler files); the **primary** defense lives outside this skill and is described in the warning below. A cold-read sub-agent inherits the orchestrator's working directory (the vault), and the harness auto-injects every ancestor `CLAUDE.md` into that sub-agent's startup context before it runs a single tool. Verified empirically: a sub-agent that reads nothing still has the full story `CLAUDE.md` (World Rules, Developmental Focus, Locked decisions) in context. The `Agent` tool exposes no way to set a sub-agent's cwd, so the snapshot-in-`/tmp` trick does **not** prevent this injection; it only prevents file reads. **The injection is stopped only by keeping story content out of `CLAUDE.md` itself** (see the warning at the end of this section). Both defenses together: spoiler-free `CLAUDE.md` (stops injection) plus `/tmp` scratch (stops reads).
 
-Create the scratch dir under `/tmp` and copy the prose in. The persona files are copied later, in step 4, once the target set is known:
+Create the scratch dir under `$TMPDIR` (outside the vault; the Bash sandbox makes a bare `/tmp` read-only) and copy the prose in. The persona files are copied later, in step 4, once the target set is known:
 
 ```
-SCRATCH=$(mktemp -d /tmp/beta-read.XXXXXX)
+SCRATCH=$(mktemp -d "${TMPDIR:-/tmp}/beta-read.XXXXXX")
 mkdir -p "$SCRATCH/_manuscript" "$SCRATCH/_personas" "$SCRATCH/reactions"
 cp round-NN/_manuscript/*.md "$SCRATCH/_manuscript/"
 ```
 
 Keep `$SCRATCH` for the whole run; you pass its absolute path to every sub-agent. The in-vault `_manuscript/` archive stays put for cross-round diffing (calibration reads it); scratch is throwaway. Never copy anything but prose and the target persona sheets into it: no `_Index.md`, no `_Notes/`, no `CLAUDE.md`, no non-target persona.
 
-> **CLAUDE.md must contain no story content.** Because the harness auto-injects `CLAUDE.md` into every sub-agent, any creative-bible material in a story's `CLAUDE.md` (Story Identity, World Rules, Character Voice, Developmental Focus, Locked decisions, Open Rules) leaks into every cold reader and is reviewed as if it were the prose. Keep all of that in a separate, non-injected file (e.g. `_Notes/story-bible.md`) that authoring skills read explicitly and beta-read never copies into scratch. A story's `CLAUDE.md` should hold only process/operational notes that would not spoil a first read. If this skill is run against a story whose `CLAUDE.md` still carries creative-bible content, stop and tell the author to move it first; the scratch dir cannot compensate for injected `CLAUDE.md`.
+> **CLAUDE.md must contain no story content.** Because the harness auto-injects `CLAUDE.md` into every sub-agent, any creative-bible material in a story's `CLAUDE.md` (Story Identity, World Rules, Character Voice, Developmental Focus, Locked decisions, Open Rules) leaks into every cold reader and is reviewed as if it were the prose. Keep all of that in the story's `_Index.md` (the bible), which authoring skills read explicitly and beta-read never copies into scratch. A story's `CLAUDE.md` should hold only process/operational notes that would not spoil a first read. If this skill is run against a story whose `CLAUDE.md` still carries creative-bible content, stop and tell the author to move it first; the scratch dir cannot compensate for injected `CLAUDE.md`.
 
 ---
 

@@ -8,7 +8,7 @@ The `writing-style` skill ships unconfigured: it is a one-time interview that wr
 
 ## Language Rules
 
-Applied during the `/story-line-edit` and `/story-copy-edit` passes.
+Applied during the `/story-copy-edit` pass, which owns grammar and idiom. `/story-line-edit` takes only the sentence-structure items (run-ons, excessive passive voice) and never flags idiom.
 
 - The target is natural, idiomatic English prose, not formal or translated-sounding. If the author writes in English as a non-native speaker, flag phrasing that reads as calqued from their native language: unnatural article use, literal preposition choices, calqued idioms, awkward word order.
 - Prefer simple, direct sentence structure. Flag run-on sentences built on stacked subordinate clauses.

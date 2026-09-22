@@ -34,6 +34,13 @@ trap 'rm -f "$plain"' EXIT
 # one as a pause. Without it the narration stops at random mid-sentence words.
 pandoc "$chapter" -t plain --wrap=none -o "$plain"
 
-edge-tts --file "$plain" --voice "$voice" --write-media "$out"
+# edge-tts (aiohttp) ignores proxy env vars and resolves DNS itself, which the
+# Claude Code sandbox blocks; handing it the sandbox proxy explicitly lets it run
+# sandboxed. Outside the sandbox no proxy is set and this adds nothing.
+proxy="${HTTPS_PROXY:-${https_proxy:-}}"
+proxy_args=()
+[[ -n "$proxy" ]] && proxy_args=(--proxy "$proxy")
+
+edge-tts "${proxy_args[@]}" --file "$plain" --voice "$voice" --write-media "$out"
 
 echo "$out"

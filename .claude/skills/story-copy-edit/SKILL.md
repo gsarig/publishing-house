@@ -59,7 +59,7 @@ Print one line to the terminal only: the saved path plus a brief count of paragr
 
 ## Standards
 
-American English, Chicago Manual of Style (CMOS), Oxford comma. Past-tense narration throughout, except inside dialogue.
+American English, Chicago Manual of Style (CMOS), Oxford comma. Narration in the tense the story's `_Index.md` declares (e.g. a `Tense:` line under Craft & Voice), past tense if it declares none, except inside dialogue.
 
 ## What this pass corrects
 
@@ -69,7 +69,7 @@ American English, Chicago Manual of Style (CMOS), Oxford comma. Past-tense narra
 - Grammar and syntax errors.
 - CMOS punctuation: American quotation conventions, the Oxford comma, capitalization, numbers, dash and ellipsis usage.
 - Spelling and clear typos. (The final fresh-eye sweep is `/story-proof`, but obvious errors in this lane get fixed here.)
-- Tense slips: maintain past-tense narration except inside dialogue.
+- Tense slips: maintain the narration tense set in **## Standards** except inside dialogue.
 - Dummy pronouns and unclear pronoun references where fixing yields a clear improvement.
 - **Idiom:** phrasing that is grammatically acceptable but does not read like natural, idiomatic English to a fluent American ear: unnatural article use, off preposition choices, calqued idioms, awkward word order, progressive where English narration prefers the simple past. (These patterns are common when the author writes in English as a second language.) Be assertive on these, but preserve voice; if a construction fits the author's register, leave it.
 - Intra-chapter continuity: a detail that contradicts another detail inside this same chapter.

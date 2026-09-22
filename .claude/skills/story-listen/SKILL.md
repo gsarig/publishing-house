@@ -19,7 +19,7 @@ bash ../.claude/skills/story-listen/story-listen.sh <ref> [--voice <voice>]
 
 Default voice is `en-US-GuyNeural` (male). The female option is `en-US-AriaNeural`.
 
-edge-tts streams from `speech.platform.bing.com`, which the Bash sandbox blocks at DNS resolution (`Temporary failure in name resolution`). Expect the first attempt to fail, then rerun the identical command with the sandbox disabled.
+edge-tts streams from `speech.platform.bing.com`. The script routes it through the sandbox proxy, so it runs sandboxed; the host is allowlisted in the vault's `.claude/settings.json`. If it still fails with `Temporary failure in name resolution`, rerun the identical command with the sandbox disabled.
 
 Run this Bash call with a timeout of 600000 ms: generation runs roughly 10x real-time, so a full chapter takes a couple of minutes and the default 2-minute Bash timeout is too short.
 

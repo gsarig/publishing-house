@@ -23,6 +23,10 @@ project_name: {Story Title}
 Process notes that would not spoil a first read go here. The vault-root `CLAUDE.md` covers the shared workflow.
 ```
 
+## Templates
+
+Build `_Index.md` from `_Templates/Story Index.md`, and `_Characters/_Index.md` / `_Locations/_Index.md` from `_Templates/Characters Index.md` / `_Templates/Locations Index.md`, replacing the `{{...}}` placeholders with the story title.
+
 ## Step 0 — Choose a path
 
 If no argument was given, present the following options to the author and wait for their choice before doing anything else:
@@ -48,12 +52,9 @@ Ideas are separated by `---` (horizontal rule). Each idea has a `##` heading as 
 - If a title argument was given: find the block whose `##` heading matches (case-insensitive, partial match acceptable). If no match, tell the author and list available titles.
 - If no title argument was given: list all idea titles found and ask the author which one to use. Wait for their answer before continuing.
 
-### 1b — Extract and remove
+### 1b — Extract
 
-Once the target idea is identified:
-
-1. Copy its full content (heading + body) — this becomes the story's `Quicknotes.md`.
-2. Remove the idea block from `_Ideas.md`, including its surrounding `---` separators (but do not leave a double `---` gap or a dangling separator). Write the cleaned file back.
+Once the target idea is identified, copy its full content (heading + body); this becomes the story's `Quicknotes.md`. Do not touch `_Ideas.md` yet: the idea is removed in 1e, only after `Quicknotes.md` exists on disk, so backing out before then loses nothing.
 
 ### 1c — Understand the premise
 
@@ -106,6 +107,10 @@ Present your understanding to the author. Confirm the story title and form befor
 
 No `Chapters/`, no `Timeline.md`, no `_Locations/` for short stories unless the notes suggest they're needed.
 
+### 1e: Remove the idea from `_Ideas.md`
+
+Only once `Quicknotes.md` is written, remove the idea block from `_Ideas.md`, including one adjacent `---` separator (do not leave a double `---` gap or a dangling separator). Use a single targeted `Edit` on that block; never rewrite the whole file with the Write tool, since regenerating it risks silently altering every other idea.
+
 ---
 
 ## Option 2 — Empty novel / novella
@@ -136,7 +141,7 @@ Create the following inside `{Story Title}/`. All files are minimal — frontmat
 
 **`Timeline.md`** — include a note that the format should be decided when the story's structure is clearer, and a placeholder for the first strand.
 
-**`_Characters/_Index.md`** and **`_Locations/_Index.md`** — Bases setup instructions only (see Option 1 for the format).
+**`_Characters/_Index.md`** and **`_Locations/_Index.md`**: from their templates (see Templates above), nothing else.
 
 ---
 

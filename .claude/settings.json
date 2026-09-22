@@ -6,5 +6,12 @@
       "Bash(grep:*)",
       "Bash(ls:*)"
     ]
+  },
+  "sandbox": {
+    "network": {
+      "allowedDomains": [
+        "speech.platform.bing.com"
+      ]
+    }
   }
 }

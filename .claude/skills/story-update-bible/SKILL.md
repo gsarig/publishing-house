@@ -57,7 +57,7 @@ Present the complete proposed file to the author. **`_Index.md` is a story file;
 
 ### 6. Write and confirm
 
-On approval, write `_Index.md` in place with the Write tool; quoted prose may carry em-dashes and they must be preserved verbatim.
+On approval, apply the change to `_Index.md` with targeted `Edit` calls, one per reconciled or pruned section, and never touch the preserved sections. Do not rewrite the whole file with the Write tool: it regenerates every byte from context, so it cannot guarantee the byte-for-byte preservation step 5 promises. Quoted prose may carry em-dashes; preserve them verbatim.
 
 Print one line to the terminal: the saved path and a brief change summary (sections reconciled, orphans removed, gaps added, sections pruned). Then tell the author the bible is locked and they can run `/story-dev-edit` next.
 

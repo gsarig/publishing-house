@@ -10,7 +10,7 @@ allowed-tools: Bash(eink-sim *) Bash(ffmpeg *) Bash(convert *) Bash(montage *) R
 
 ### 1. Locate the cover
 
-Use the argument if given; otherwise look for `_Publish/cover.jpg` in the current story folder. If neither resolves, ask which file to check.
+Use the argument if given; otherwise look for `_Publish/cover.jpg` in the current story folder, then for the `cover:` path (story-root-relative) in the story's `_Index.md` frontmatter. If none resolves, ask which file to check.
 
 ### 2. Run the baseline simulation
 

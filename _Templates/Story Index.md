@@ -43,6 +43,9 @@ dv.table(["Chapter", "Status", "Pass", "Words", "~Pages"], rows);
 dv.paragraph(`**Total:** ${total.toLocaleString()} words · ~${Math.ceil(total / WPP)} pages (${WPP} w/page) · ~${Math.ceil(total / WPM)} min read (${WPM} wpm) · class: **${classify(total)}** ([[_Story-length classes|brackets]])`);
 ```
 
+## Blurb
+
+
 ## Premise
 
 
@@ -53,6 +56,12 @@ dv.paragraph(`**Total:** ${total.toLocaleString()} words · ~${Math.ceil(total /
 
 
 ## Structure Notes
+
+
+## Craft & Voice
+
+
+## Locked Decisions
 
 
 ## Open Questions

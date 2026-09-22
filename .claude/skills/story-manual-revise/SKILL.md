@@ -30,7 +30,7 @@ If the author is still deciding, give insight, not compliance: show the specific
 
 **This step is not optional and runs on every locked change without being asked.** The author may also trigger it explicitly ("check that"). Evaluate the change and the rest of the pasted span (the phrase or paragraph it sits in). If a check turns up a problem anywhere in that span, flag it, even when it predates the change. Do not extend the evaluation to the wider chapter. Run every check in order; the author cares most about the first three, but never skip the rest.
 
-1. **Grammar and syntax** — correct on its own? Past-tense narration except in dialogue.
+1. **Grammar and syntax** — correct on its own? Narration in the tense the story's `_Index.md` declares, past tense if it declares none, except in dialogue.
 2. **Idiom** — technically correct but non-native: unnatural article use, literal prepositions, calqued idioms, awkward word order, progressive where English narration prefers the simple past. Be assertive; preserve voice.
 3. **CMOS mechanics** — American conventions, Oxford comma, punctuation, dashes, ellipses, capitalization, numbers.
 4. **Repetition in context** — grep the chapter for the specific new or changed words; flag an echo within a short span. Deliberate repetition per the writing-style skill is not a flag.

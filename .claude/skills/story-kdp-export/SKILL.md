@@ -16,7 +16,7 @@ Identify the story folder from the argument or session context; if ambiguous, as
 - `title:` — required. If empty or missing, stop and ask; do not guess.
 - `subtitle:` — optional; pass it to the build with `-s` when present.
 - `cover:` — story-root-relative image path; used only for a sideload copy (step 3).
-- `status:` — if not `final`, warn that the story may not be ready to publish and get explicit confirmation before continuing.
+- `status:` — if not `complete`, warn that the story may not be ready to publish and get explicit confirmation before continuing.
 
 The author name comes from `<vault>/_Author.md`: the bolded name line directly under `# About The Author`. If it still reads as the placeholder, stop and ask the author to fill in `_Author.md` first. Use that name as `<Author>` everywhere below.
 
@@ -38,7 +38,7 @@ One `AskUserQuestion` call, recommended default first and labeled "(Recommended)
 - **Sideload copy** (ebook only): 1. *No* (Recommended): build only the KDP upload file. 2. *Yes*: also build `<name>-sideload.epub` with the `cover:` image embedded, for reading on the author's own e-reader.
 - **Back matter**: 1. *Both pages* (Recommended): About The Author + Books By This Author. 2. *About The Author only*. 3. *None*.
 
-The paperback's print spec is fixed and not a wizard question: 6 x 9 in trim, black-and-white on white paper, no bleed, matte cover. If KDP has already assigned the book an ISBN and the user wants it printed on the copyright page, they can say so; there is no wizard prompt for it (`--isbn` flag, optional, KDP does not require it).
+The paperback's print spec is fixed and not a wizard question: 6 x 9 in trim, black-and-white on white paper, no bleed. The cover finish does not affect the interior; it is picked on the KDP form (step 9). If KDP has already assigned the book an ISBN and the user wants it printed on the copyright page, they can say so; there is no wizard prompt for it (`--isbn` flag, optional, KDP does not require it).
 
 If the user already said to use defaults or skip the wizard, accept all recommended defaults without asking.
 
@@ -111,7 +111,7 @@ Report the output path(s) and section/page count, then remind the author of the 
 
 1. Open the EPUB in **Kindle Previewer** (or the online previewer during KDP upload) and check the title page, TOC, one chapter opening, and the back matter before publishing.
 2. On the KDP ebook form, upload the EPUB as the manuscript and the cover image separately, as usual.
-3. On the KDP paperback form, pick the matching print options (6 x 9, black-and-white on white, no bleed, matte), upload the paperback PDF as the manuscript, and check it in KDP's Print Previewer. The wrap-around cover is separate: build it with KDP's Cover Calculator template (needs the final page count) or Cover Creator from the ebook cover art.
+3. On the KDP paperback form, pick the matching print options (6 x 9, black-and-white on white, no bleed; cover finish per `_KDP cover pre-flight.md`, glossy for dark covers), upload the paperback PDF as the manuscript, and check it in KDP's Print Previewer. The wrap-around cover is separate: build it with KDP's Cover Calculator template (needs the final page count) or Cover Creator from the ebook cover art.
 4. If a sideload copy was built, remind the author to transfer it to their e-reader.
 
 ## Important
