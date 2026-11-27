@@ -118,7 +118,7 @@ flowchart TD
 
 ## Read your draft on an e-reader
 
-`_Tools/story-reader/` shows your active stories on an e-reader or tablet as a Kindle-like book, one page at a time, over your home network. It reads the chapter files every time the page loads, so you always read the draft as currently saved, with nothing to export. Start it with the launcher in that folder (`Story Reader.bat` on Windows, `Story Reader.command` on macOS and Linux) and bookmark the address it shows. It needs only Python 3.8 or newer; setup and details are in its [README](_Tools/story-reader/README.md).
+`_Tools/story-reader/` shows your active stories on an e-reader or tablet as a Kindle-like book, one page at a time, over your home network. It reads the chapter files every time the page loads, so you always read the draft as currently saved, with nothing to export. Start it with the launcher in that folder (`story-reader.bat` on Windows, `story-reader.command` on macOS and Linux) and bookmark the address it shows. It needs only Python 3.8 or newer; setup and details are in its [README](_Tools/story-reader/README.md).
 
 ## Obsidian plugins
 

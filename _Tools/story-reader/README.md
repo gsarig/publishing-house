@@ -9,9 +9,9 @@ Read the story you are writing on an e-reader or tablet, as a Kindle-like book: 
    - macOS: run `python3` once in Terminal and accept the install prompt.
    - Linux: usually already installed.
 2. Start it from this folder.
-   - Windows: double-click `Story Reader.bat`. For a desktop shortcut: right-click it → Show more options → Send to → Desktop (create shortcut).
-   - macOS: double-click `Story Reader.command`. If it opens as text, run `chmod +x "Story Reader.command"` in Terminal once.
-   - Linux: run `sh "Story Reader.command"`.
+   - Windows: double-click `story-reader.bat`. For a desktop shortcut: right-click it → Show more options → Send to → Desktop (create shortcut).
+   - macOS: double-click `story-reader.command`. If it opens as text, run `chmod +x story-reader.command` in Terminal once.
+   - Linux: run `sh story-reader.command`.
 3. On the first run, allow incoming connections when the firewall asks. On Windows choose Private networks only, and check that your home Wi-Fi's network profile is set to Private (Settings → Network & internet → Wi-Fi → your network). On Linux with a firewall, allow TCP port 8765.
 4. On the e-reader, open the address the window shows (for example `http://192.168.1.20:8765/`) and bookmark it.
 5. Keep that address fixed: in your router's admin page, add a DHCP reservation (also called "static lease" or "address reservation") for the computer. Without it the address can change after a router restart and the bookmark stops working.
