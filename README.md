@@ -116,6 +116,10 @@ flowchart TD
 5. **Write.** Add ideas to `_Ideas.md`; when one is ready, run `/new-story` and start drafting chapter by chapter. After each chapter, run `/update-chapter ch-01` to sync the story notes (Timeline, Characters, Locations), and run the editorial pipeline when the draft is done.
 6. **Before your first export**, fill in `_Author.md` (bio + published books); its two sections become the back matter of every book you build.
 
+## Read your draft on an e-reader
+
+`_Tools/story-reader/` shows your active stories on an e-reader or tablet as a Kindle-like book, one page at a time, over your home network. It reads the chapter files every time the page loads, so you always read the draft as currently saved, with nothing to export. Start it with the launcher in that folder (`Story Reader.bat` on Windows, `Story Reader.command` on macOS and Linux) and bookmark the address it shows. It needs only Python 3.8 or newer; setup and details are in its [README](_Tools/story-reader/README.md).
+
 ## Obsidian plugins
 
 The repo keeps only these plugins' settings, not their code. Templater and Dataview are needed for the templates; the rest are optional writing comforts.
@@ -163,6 +167,7 @@ The editorial pipeline needs nothing beyond Obsidian and Claude Code. The export
 ├── _Story-length classes.md   # flash/short/novelette/novella/novel word-count reference
 ├── _Templates/                # chapter/character/location/bible templates + folder icons
 ├── _Archive/                  # completed and abandoned stories move here
+├── _Tools/                    # standalone helpers: story-reader (read drafts on an e-reader)
 └── .claude/                   # the skills and commands (the staff of the house)
 ```
 
